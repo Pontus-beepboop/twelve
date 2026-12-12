@@ -220,17 +220,56 @@ section { scroll-margin-top: 84px; }
 
 /* uses */
 .uses { max-width: var(--wrap); margin: 0 auto clamp(88px, 12vw, 160px); padding: 0 var(--gut); }
-.trip { margin: 0 0 clamp(40px, 5vw, 64px); background: #060403; border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.6vw, 34px); box-shadow: 0 40px 80px -40px #000; }
-.trip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(14px, 2vw, 24px); font: 400 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .04em; }
-.trip-head b { display: block; font: 800 clamp(24px, 3vw, 36px)/1.05 var(--display); letter-spacing: -.01em; color: var(--paper); margin-bottom: 6px; }
-.trip-meta { color: var(--amber); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; }
-.trip-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
-.trip-grid li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.trip-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-@media (hover: hover) { .trip-grid li:hover img { transform: scale(1.03); } }
-.trip-grid span { font: 400 11.5px/1.3 var(--mono); color: var(--muted); display: flex; gap: 8px; }
-.trip-grid b { color: var(--amber); font-weight: 500; }
-.trip-foot { margin-top: clamp(16px, 2.4vw, 28px); color: #d9cdbc; max-width: 40em; }
+.trip { margin: 0 0 clamp(40px, 5vw, 64px); background: #060403; border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 2.6vw, 34px); box-shadow: 0 40px 80px -40px #000; }
+.trip-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.trip-head .canister { width: 26px; height: 38px; border-radius: 5px; }
+.trip-title { font: 400 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .04em; min-width: 0; }
+.trip-title b { display: block; font: 800 clamp(22px, 3vw, 34px)/1.05 var(--display); letter-spacing: -.01em; color: var(--paper); margin-bottom: 5px; }
+.trip-status { margin-left: auto; font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); border: 1px solid rgba(246,166,35,.4); border-radius: 999px; padding: 9px 12px; white-space: nowrap; min-width: 11ch; text-align: center; font-variant-numeric: tabular-nums; }
+.trip-status.busy { color: var(--safelight); border-color: rgba(233,64,46,.5); }
+.trip-meter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-bottom: clamp(16px, 2.2vw, 26px); }
+.trip-meter i { height: 4px; border-radius: 2px; background: rgba(255,232,200,.12); position: relative; overflow: hidden; }
+.trip-meter i::after { content: ""; position: absolute; inset: 0; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.trip-meter i.on::after { transform: none; }
+.trip-meter i.now::after { background: var(--paper); }
+.trip.playing .trip-meter i.now::after { animation: fill var(--dur, 3s) linear both; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: none; } }
+.trip-body { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(18px, 3vw, 40px); align-items: start; }
+.viewer { min-width: 0; }
+.viewer-film { position: relative; background: #000; padding: 22px 34px; border-radius: 6px; overflow: hidden; }
+.viewer-film .perfs { top: -40px; bottom: -40px; width: 8px; }
+.viewer-film .perfs-l { left: 13px; } .viewer-film .perfs-r { right: 13px; }
+.viewer.adv .perfs { animation: advance .6s cubic-bezier(.3,.7,.2,1); }
+.viewer-gate { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #120a05; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+.viewer-gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); transform: translateY(104%); transition: transform .65s cubic-bezier(.3,.7,.2,1); }
+.viewer-gate img.cur { transform: none; }
+.viewer-gate img.out { transform: translateY(-104%); }
+.viewer-gate img.pre { transform: translateY(104%); transition: none; }
+.viewer-gate img.pre.back { transform: translateY(-104%); }
+.viewer-gate img.out.back { transform: translateY(104%); }
+.viewer-gate .corner { z-index: 2; }
+.viewer-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.vbtn { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--paper); font: 500 17px/1 var(--body); cursor: pointer; display: grid; place-items: center; touch-action: manipulation; transition: border-color .2s ease, background .2s ease; }
+@media (hover: hover) { .vbtn:hover { border-color: rgba(255,232,200,.4); } }
+.ico-pause { width: 11px; height: 13px; border-inline: 3.5px solid currentColor; }
+.vbtn[aria-pressed="false"] .ico-pause { width: 0; height: 0; border: 0; border-block: 7px solid transparent; border-left: 12px solid currentColor; margin-left: 3px; }
+.viewer-cap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-left: 6px; overflow: hidden; }
+.viewer-no { font: 400 11.5px/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+.viewer-no b { color: var(--amber); font-weight: 500; display: inline-block; }
+#trip-cap { font: 700 clamp(18px, 2vw, 23px)/1.15 var(--display); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.viewer.adv #trip-cap, .viewer.adv .viewer-no b { animation: tickno .5s cubic-bezier(.2,.8,.2,1); }
+.trip-side { min-width: 0; display: flex; flex-direction: column; gap: clamp(16px, 2vw, 26px); }
+.trip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, .9vw, 12px); }
+.trip-grid li { min-width: 0; }
+.trip-grid button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; border-radius: 3px; overflow: hidden; touch-action: manipulation; }
+.trip-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); opacity: .62; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+.trip-grid button[aria-current="true"] img { opacity: 1; }
+.trip-grid button::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--amber); border-radius: 3px; opacity: 0; transform: scale(1.06); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.trip-grid button[aria-current="true"]::after { opacity: 1; transform: none; }
+@media (hover: hover) { .trip-grid button:hover img { opacity: 1; transform: scale(1.04); } }
+.trip-grid span { position: absolute; left: 6px; top: 6px; font: 500 10.5px/1 var(--mono); color: var(--paper); background: rgba(0,0,0,.55); padding: 4px 5px; border-radius: 3px; }
+.trip-grid b { font-weight: 500; }
+.trip-foot { color: #d9cdbc; max-width: 36em; }
 .use-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
 .use-cards li { padding: 26px clamp(14px, 2vw, 28px) 4px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 .use-cards li:first-child { border-left: 0; padding-left: 0; }
@@ -382,10 +421,12 @@ html.js [data-reveal="box"] { transform: translateY(34px) rotate(-2.5deg); trans
 html.js [data-reveal="shot"] { transform: translateY(40px) scale(.95); }
 html.js [data-reveal].in { opacity: 1; transform: none; }
 /* the holiday roll develops from negative to print as it scrolls in */
-html.js .trip-grid img { filter: invert(1) sepia(1) saturate(2.2) hue-rotate(-18deg) brightness(.45); transition: filter 1.4s ease, transform .35s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 110ms + 250ms), 0s; }
+html.js .trip-grid li { opacity: 0; transform: translateX(46px); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+html.js .trip.in .trip-grid li { opacity: 1; transform: none; }
+html.js .trip-grid img { filter: invert(1) sepia(1) saturate(2.2) hue-rotate(-18deg) brightness(.45); transition: filter 1.1s ease calc(var(--i, 0) * 110ms + 600ms), transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
 html.js .trip.in .trip-grid img { filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); }
-html.js .trip-grid span { opacity: 0; transition: opacity .6s ease; transition-delay: calc(var(--i, 0) * 110ms + 900ms); }
-html.js .trip.in .trip-grid span { opacity: 1; }
+html.js .trip .viewer-film { clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.3,.7,.2,1) .15s; }
+html.js .trip.in .viewer-film { clip-path: inset(0); }
 .final-n { transform: translateY(var(--py, 0px)); }
 .btn-store, .btn-amber { position: relative; overflow: hidden; }
 .btn-store::after, .btn-amber::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-160%) skewX(-18deg); animation: sheen 5.5s ease-in-out 2s infinite; pointer-events: none; }
@@ -399,7 +440,8 @@ html.js .trip.in .trip-grid span { opacity: 1; }
   .use-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .use-cards li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
   .use-cards { border-top: 0; column-gap: 28px; }
-  .trip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trip-body { grid-template-columns: minmax(0, 1fr); }
+  .viewer { max-width: 440px; margin-inline: auto; width: 100%; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
   .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shot { max-width: 250px; }
@@ -418,8 +460,6 @@ html.js .trip.in .trip-grid span { opacity: 1; }
 }
 @media (max-width: 460px) {
   .use-cards { grid-template-columns: minmax(0, 1fr); }
-  .trip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .trip-grid span { font-size: 11px; flex-direction: column; gap: 2px; }
   body { font-size: 16px; }
   .box-face { padding: 14px; }
   .neg { width: 150px; }
@@ -439,8 +479,15 @@ html.js .trip.in .trip-grid span { opacity: 1; }
   .section-head h2, .private h2 { font-size: clamp(31px, 8.8vw, 44px); }
   .section-lede, .private p { font-size: 16.5px; }
   .uses, .how, .stocks, .pricing, .rules, .private { margin-bottom: 84px; }
-  .trip { margin-inline: calc(var(--gut) * -1 + 6px); padding: 16px 12px 18px; border-radius: 12px; }
-  .trip-grid { gap: 10px 8px; }
+  .trip { margin-inline: calc(var(--gut) * -1 + 6px); padding: 16px 12px 18px; border-radius: 16px; }
+  .trip-status { font-size: 10.5px; padding: 8px 10px; }
+  .viewer-film { padding: 16px 28px; }
+  .viewer-film .perfs-l { left: 10px; } .viewer-film .perfs-r { right: 10px; }
+  /* the thumbnails become one strip of film you can drag */
+  .trip-grid { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; margin-inline: -12px; padding: 14px 12px; scrollbar-width: none; background: repeating-linear-gradient(90deg, transparent 0 8px, rgba(255,232,200,.16) 8px 18px, transparent 18px 24px) 0 3px / auto 7px repeat-x, repeating-linear-gradient(90deg, transparent 0 8px, rgba(255,232,200,.16) 8px 18px, transparent 18px 24px) 0 calc(100% - 3px) / auto 7px repeat-x, #000; }
+  .trip-grid::-webkit-scrollbar { display: none; }
+  .trip-grid li { flex: 0 0 21%; scroll-snap-align: center; }
+  html.js .trip-grid li { transform: translateX(80px); }
   .use-cards li { padding: 22px 0 6px; }
   /* rules: number beside its text */
   .rules { gap: 0; }
@@ -490,7 +537,10 @@ html.js .trip.in .trip-grid span { opacity: 1; }
   .hero-copy > *, .hero-cam, .hero::before, .cam-caption, .btn-store::after, .btn-amber::after { animation: none !important; }
   html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
   html.js .trip-grid img { filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); transition: none; }
-  html.js .trip-grid span { opacity: 1; transition: none; }
+  html.js .trip-grid li { opacity: 1; transform: none; transition: none; }
+  html.js .trip .viewer-film { clip-path: none; transition: none; }
+  .viewer-gate img { transition: none; }
+  .viewer.adv .perfs, .viewer.adv #trip-cap, .viewer.adv .viewer-no b, .trip.playing .trip-meter i.now::after { animation: none !important; }
   .phone { transform: none; }
   .top, .dock { transition: none; }
   .mat, .mat-label, .mat-stamp { transition: none; }

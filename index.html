@@ -121,26 +121,49 @@
     <p class="section-lede">A roll is a small promise. Twelve frames for one trip, one night or one week. You choose what's worth a frame while it's happening, and three days later you have a set you actually want to show people.</p>
   </div>
 
-  <figure class="trip">
+  <figure class="trip" id="trip">
     <figcaption class="trip-head">
-      <span><b>The holiday roll</b>One trip, twelve frames</span>
-      <span class="trip-meta">12 / 12 &nbsp;·&nbsp; 4:5 &nbsp;·&nbsp; developed</span>
+      <span class="canister" aria-hidden="true"></span>
+      <span class="trip-title"><b>The holiday roll</b>One trip · twelve frames</span>
+      <span class="trip-status" id="trip-status">Developed</span>
     </figcaption>
-    <ol class="trip-grid">
-        <li><img src="img/frame-01.jpg" alt="Winter road at sunset with a wind turbine" width="640" height="800" loading="lazy"><span><b>01</b>The drive out</span></li>
-        <li><img src="img/frame-02.jpg" alt="Mountain peak wrapped in cloud" width="640" height="800" loading="lazy"><span><b>02</b>First view</span></li>
-        <li><img src="img/frame-03.jpg" alt="Shipwreck off a rocky coast" width="640" height="800" loading="lazy"><span><b>03</b>The wreck</span></li>
-        <li><img src="img/frame-04.jpg" alt="Road disappearing into fog at sunrise" width="640" height="800" loading="lazy"><span><b>04</b>Fog, early</span></li>
-        <li><img src="img/frame-05.jpg" alt="Sun low over the sea" width="640" height="800" loading="lazy"><span><b>05</b>Low sun</span></li>
-        <li><img src="img/frame-06.jpg" alt="Painted concrete block on a pier" width="640" height="800" loading="lazy"><span><b>06</b>Found on the pier</span></li>
-        <li><img src="img/frame-07.jpg" alt="Valley filled with mist seen from above" width="640" height="800" loading="lazy"><span><b>07</b>Above the clouds</span></li>
-        <li><img src="img/frame-08.jpg" alt="Two people watching the sunset by the sea" width="640" height="800" loading="lazy"><span><b>08</b>Last evening</span></li>
-        <li><img src="img/frame-09.jpg" alt="Camera drone and controller on tarmac" width="640" height="800" loading="lazy"><span><b>09</b>What we brought</span></li>
-        <li><img src="img/frame-10.jpg" alt="Cable over misty hills at sunset" width="640" height="800" loading="lazy"><span><b>10</b>The cable car</span></li>
-        <li><img src="img/frame-11.jpg" alt="Mountain peak in evening light" width="640" height="800" loading="lazy"><span><b>11</b>The peak again</span></li>
-        <li><img src="img/frame-12.jpg" alt="Cloud over a mountain top" width="640" height="800" loading="lazy"><span><b>12</b>Going home</span></li>
-    </ol>
-    <p class="trip-foot">Twelve frames to show for the whole trip. Enough for the drive out, the view, the evening and the way home. Small enough that friends look at every one.</p>
+    <div class="trip-meter" id="trip-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="trip-body">
+      <div class="viewer" id="viewer">
+        <div class="viewer-film">
+          <div class="perfs perfs-l" aria-hidden="true"></div>
+          <div class="perfs perfs-r" aria-hidden="true"></div>
+          <div class="viewer-gate">
+            <img class="cur" src="img/frame-01.jpg" alt="Winter road at sunset with a wind turbine" width="640" height="800">
+            <img src="img/frame-02.jpg" alt="" width="640" height="800" loading="lazy">
+            <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+          </div>
+        </div>
+        <div class="viewer-bar">
+          <button type="button" class="vbtn" id="trip-prev" aria-label="Previous frame">←</button>
+          <p class="viewer-cap" aria-live="polite"><span class="viewer-no"><b id="trip-no">01</b> / 12</span><span id="trip-cap">The drive out</span></p>
+          <button type="button" class="vbtn" id="trip-play" aria-label="Pause the roll" aria-pressed="true"><span class="ico-pause" aria-hidden="true"></span></button>
+          <button type="button" class="vbtn" id="trip-next" aria-label="Next frame">→</button>
+        </div>
+      </div>
+      <div class="trip-side">
+        <ol class="trip-grid" id="trip-grid">
+        <li><button type="button" data-i="0" data-cap="The drive out" aria-label="Frame 1: The drive out" aria-current="true"><img src="img/frame-01.jpg" alt="Winter road at sunset with a wind turbine" width="640" height="800" loading="lazy"><span><b>01</b></span></button></li>
+        <li><button type="button" data-i="1" data-cap="First view" aria-label="Frame 2: First view"><img src="img/frame-02.jpg" alt="Mountain peak wrapped in cloud" width="640" height="800" loading="lazy"><span><b>02</b></span></button></li>
+        <li><button type="button" data-i="2" data-cap="The wreck" aria-label="Frame 3: The wreck"><img src="img/frame-03.jpg" alt="Shipwreck off a rocky coast" width="640" height="800" loading="lazy"><span><b>03</b></span></button></li>
+        <li><button type="button" data-i="3" data-cap="Fog, early" aria-label="Frame 4: Fog, early"><img src="img/frame-04.jpg" alt="Road disappearing into fog at sunrise" width="640" height="800" loading="lazy"><span><b>04</b></span></button></li>
+        <li><button type="button" data-i="4" data-cap="Low sun" aria-label="Frame 5: Low sun"><img src="img/frame-05.jpg" alt="Sun low over the sea" width="640" height="800" loading="lazy"><span><b>05</b></span></button></li>
+        <li><button type="button" data-i="5" data-cap="Found on the pier" aria-label="Frame 6: Found on the pier"><img src="img/frame-06.jpg" alt="Painted concrete block on a pier" width="640" height="800" loading="lazy"><span><b>06</b></span></button></li>
+        <li><button type="button" data-i="6" data-cap="Above the clouds" aria-label="Frame 7: Above the clouds"><img src="img/frame-07.jpg" alt="Valley filled with mist seen from above" width="640" height="800" loading="lazy"><span><b>07</b></span></button></li>
+        <li><button type="button" data-i="7" data-cap="Last evening" aria-label="Frame 8: Last evening"><img src="img/frame-08.jpg" alt="Two people watching the sunset by the sea" width="640" height="800" loading="lazy"><span><b>08</b></span></button></li>
+        <li><button type="button" data-i="8" data-cap="What we brought" aria-label="Frame 9: What we brought"><img src="img/frame-09.jpg" alt="Camera drone and controller on tarmac" width="640" height="800" loading="lazy"><span><b>09</b></span></button></li>
+        <li><button type="button" data-i="9" data-cap="The cable car" aria-label="Frame 10: The cable car"><img src="img/frame-10.jpg" alt="Cable over misty hills at sunset" width="640" height="800" loading="lazy"><span><b>10</b></span></button></li>
+        <li><button type="button" data-i="10" data-cap="The peak again" aria-label="Frame 11: The peak again"><img src="img/frame-11.jpg" alt="Mountain peak in evening light" width="640" height="800" loading="lazy"><span><b>11</b></span></button></li>
+        <li><button type="button" data-i="11" data-cap="Going home" aria-label="Frame 12: Going home"><img src="img/frame-12.jpg" alt="Cloud over a mountain top" width="640" height="800" loading="lazy"><span><b>12</b></span></button></li>
+        </ol>
+        <p class="trip-foot">Twelve frames to show for the whole trip. Enough for the drive out, the view, the evening and the way home. Small enough that friends look at every one.</p>
+      </div>
+    </div>
   </figure>
 
   <ul class="use-cards">

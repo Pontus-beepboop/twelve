@@ -136,7 +136,7 @@
       el.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms');
     });
   });
-  all('.trip-grid li').forEach(function (li, i) { li.style.setProperty('--i', i); li.querySelector('img').style.setProperty('--i', i); li.querySelector('span').style.setProperty('--i', i); });
+  all('.trip-grid li').forEach(function (li, i) { li.style.setProperty('--i', i); });
 
   function count(el) {
     var to = +el.getAttribute('data-count'), from = +(el.getAttribute('data-from') || 0), t0 = null, dur = 1100;
@@ -205,10 +205,97 @@
       dock.setAttribute('aria-hidden', on ? 'false' : 'true');
       dock.tabIndex = on ? 0 : -1;
     });
-    all('.btn-store, .plan .btn, .hero-cam, .opts, .foot').forEach(function (b) { dio.observe(b); });
+    all('.btn-store, .plan .btn, .hero-cam, #trip-grid, .opts, .foot').forEach(function (b) { dio.observe(b); });
   }
 
   if (window.matchMedia('(max-width: 700px)').matches) all('.steps, .boxes').forEach(function (el) { el.tabIndex = 0; });
+
+  /* the holiday roll: a viewer that advances like film */
+  (function () {
+    var trip = document.getElementById('trip');
+    if (!trip) return;
+    var viewer = document.getElementById('viewer'), gate = trip.querySelector('.viewer-gate');
+    var imgs = gate.querySelectorAll('img'), thumbs = all('#trip-grid button'), grid = document.getElementById('trip-grid');
+    var ticks = all('#trip-meter i'), no = document.getElementById('trip-no'), cap = document.getElementById('trip-cap');
+    var status = document.getElementById('trip-status'), play = document.getElementById('trip-play');
+    var idx = 0, cur = 0, timer = null, playing = !reduce, inView = false, DUR = 3200, lock = false;
+    trip.style.setProperty('--dur', DUR + 'ms');
+
+    function paint() {
+      ticks.forEach(function (t, i) { t.classList.toggle('on', i < idx); t.classList.remove('now'); });
+      void trip.offsetWidth;
+      ticks[idx].classList.add('on'); ticks[idx].classList.add('now');
+      thumbs.forEach(function (b, i) { if (i === idx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      no.textContent = (idx < 9 ? '0' : '') + (idx + 1);
+      cap.textContent = thumbs[idx].getAttribute('data-cap');
+      if (grid.scrollWidth > grid.clientWidth + 4) {
+        var li = thumbs[idx].parentNode;
+        grid.scrollTo({ left: li.offsetLeft - (grid.clientWidth - li.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    function go(n, back) {
+      n = (n + 12) % 12;
+      if (n === idx || lock) return;
+      lock = true;
+      var a = imgs[cur], b = imgs[1 - cur], t = thumbs[n].querySelector('img');
+      b.className = 'pre' + (back ? ' back' : '');
+      b.src = t.getAttribute('src'); b.alt = t.alt; a.alt = '';
+      void b.offsetWidth;
+      a.className = 'out' + (back ? ' back' : '');
+      b.className = 'cur';
+      cur = 1 - cur; idx = n;
+      viewer.classList.remove('adv'); void viewer.offsetWidth; viewer.classList.add('adv');
+      paint();
+      setTimeout(function () { lock = false; }, reduce ? 0 : 420);
+    }
+    function run() {
+      clearInterval(timer);
+      var on = playing && inView;
+      trip.classList.toggle('playing', on);
+      if (on) { paint(); timer = setInterval(function () { go(idx + 1); }, DUR); }
+    }
+    function setPlaying(p) {
+      playing = p;
+      play.setAttribute('aria-pressed', p ? 'true' : 'false');
+      play.setAttribute('aria-label', p ? 'Pause the roll' : 'Play the roll');
+      run();
+    }
+    thumbs.forEach(function (b, i) { b.addEventListener('click', function () { setPlaying(false); go(i, i < idx); }); });
+    document.getElementById('trip-prev').addEventListener('click', function () { setPlaying(false); go(idx - 1, true); });
+    document.getElementById('trip-next').addEventListener('click', function () { setPlaying(false); go(idx + 1); });
+    play.addEventListener('click', function () { setPlaying(!playing); });
+    /* swipe on the viewer */
+    var sx = null;
+    gate.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    gate.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 36) { setPlaying(false); go(idx + (dx < 0 ? 1 : -1), dx > 0); }
+    }, { passive: true });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { setPlaying(false); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { setPlaying(false); go(idx - 1, true); }
+    });
+    if (reduce) setPlaying(false);
+    paint();
+
+    /* first time in view: the status counts through development, then the roll plays */
+    var first = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        inView = en[0].isIntersecting;
+        if (inView && first && !reduce) {
+          first = false;
+          var k = 0; status.classList.add('busy');
+          var dev = setInterval(function () {
+            k++; status.textContent = (k < 10 ? '0' : '') + k + ' / 12';
+            if (k >= 12) { clearInterval(dev); setTimeout(function () { status.textContent = 'Developed'; status.classList.remove('busy'); }, 500); }
+          }, 150);
+        }
+        run();
+      }, { threshold: 0.3 }).observe(trip);
+    } else { inView = true; run(); }
+  })();
 
   /* export preview */
   var mat = document.getElementById('mat'), opts = document.getElementById('opts');
