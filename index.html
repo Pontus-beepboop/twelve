@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve</title>
+<meta name="claude:search" content="Marketing website for Twelve, a film camera app for iPhone with twelve exposures per roll, no preview and a three day development wait. Visitors can shoot a demo roll in an interactive camera, read how the app works, see the film stocks and pricing, and follow the App Store link. Dark darkroom look with amber and red accents, film strips and paper prints.">
+<meta name="description" content="Twelve is a film camera for your phone. Twelve exposures per roll, no preview, and three days in the tank before your prints arrive.">
+<link rel="canonical" href="https://twelveexposures.com/">
+<meta name="theme-color" content="#0d0907">
+<meta property="og:title" content="Twelve. Twelve exposures, then the lab.">
+<meta property="og:description" content="A film camera for your phone. No preview. Your prints arrive in three days.">
+<meta property="og:image" content="https://twelveexposures.com/img/og.jpg">
+<meta property="og:url" content="https://twelveexposures.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6813659844">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/BricolageGrotesque-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Twelve, to the top">
+    <span class="appicon" aria-hidden="true"><b>12</b></span>
+    <span class="brand-name">Twelve</span>
+  </a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#stocks">Film stocks</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-small" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">Get the app</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="edge">TWELVE&nbsp;&nbsp;▸&nbsp;&nbsp;135&nbsp;&nbsp;▸&nbsp;&nbsp;12 EXP</p>
+    <h1>Twelve exposures.<br><em>Then the lab.</em></h1>
+    <p class="lede">A film camera for your phone. No preview, no retakes, no deleting. You shoot the roll, it goes in the tank, and your prints arrive three days later.</p>
+    <div class="cta-row">
+      <a class="btn btn-store" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">
+        <span class="btn-kicker">Download on the</span>
+        <span class="btn-main">App Store</span>
+      </a>
+      <span class="soon"><i aria-hidden="true"></i>Android version in review at Google Play</span>
+    </div>
+    <p class="fine">Free to shoot. iPhone, iOS 17 or later.</p>
+  </div>
+
+  <div class="hero-cam">
+    <div class="phone" id="demo" data-state="shoot">
+      <div class="phone-screen">
+        <div class="cam-top">
+          <div class="roll">
+            <span class="canister" aria-hidden="true"></span>
+            <span><b>Demo roll</b><small>Twelve frames · 4:5</small></span>
+          </div>
+          <div class="counter" aria-hidden="true"><b id="count">00</b><span>/</span>12</div>
+        </div>
+
+        <div class="stage">
+          <!-- viewfinder -->
+          <div class="finder">
+            <div class="perfs perfs-l" aria-hidden="true"></div>
+            <div class="perfs perfs-r" aria-hidden="true"></div>
+            <span class="rebate rebate-t" aria-hidden="true">TWELVE</span>
+            <span class="rebate rebate-b" aria-hidden="true">TWELVE</span>
+            <div class="gate">
+              <img id="scene" src="img/frame-01.jpg" alt="Viewfinder showing a winter road at sunset" width="640" height="800">
+              <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+              <div class="blackout" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- tank -->
+          <div class="tank" hidden>
+            <div class="ring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="ring-p" cx="40" cy="40" r="34"/></svg></div>
+            <p class="tank-label">In the tank</p>
+            <p class="tank-time">Ready in <b id="clock">71:59:59</b></p>
+            <p class="tank-note">In the app you wait. Three real days. Here you get to cheat.</p>
+            <button class="btn btn-amber" id="skip" type="button">Skip three days</button>
+          </div>
+
+          <!-- prints -->
+          <div class="sheet" hidden>
+            <p class="sheet-label"><b>Demo roll</b> 12 prints</p>
+            <ol class="sheet-grid" id="sheet"></ol>
+            <button class="btn btn-ghost" id="reload" type="button">Load a new roll</button>
+          </div>
+        </div>
+
+        <div class="cam-bottom">
+          <p class="hint" id="hint" aria-live="polite">Press the shutter. You won't see the photo.</p>
+          <button class="shutter" id="shutter" type="button" aria-label="Take a photo"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <p class="cam-caption">Try it. This roll has twelve frames.</p>
+  </div>
+</section>
+
+<!-- NEGATIVE STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="strip"></div>
+</div>
+
+<!-- RULES -->
+<section class="rules" aria-label="The three rules">
+  <div class="rule">
+    <p class="rule-n">12</p>
+    <h2>frames per roll</h2>
+    <p>That's the roll. When every frame costs something, you stop firing off bursts and start looking.</p>
+  </div>
+  <div class="rule">
+    <p class="rule-n">0</p>
+    <h2>previews</h2>
+    <p>The shutter closes and the frame is gone. No checking, no redoing, no deleting the bad ones.</p>
+  </div>
+  <div class="rule">
+    <p class="rule-n">72</p>
+    <h2>hours in the tank</h2>
+    <p>Your roll develops for three days. By the time the prints arrive you've half forgotten what's on them.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-head">
+    <p class="edge">HOW IT WORKS</p>
+    <h2>One roll, start to finish.</h2>
+  </div>
+  <ol class="steps">
+    <li class="step">
+      <div class="shot"><img src="img/screen-load.jpg" alt="Twelve's roll loader showing a Gold 200 film box and frame formats" width="536" height="1156" loading="lazy"></div>
+      <p class="step-n">01</p>
+      <h3>Load a roll</h3>
+      <p>Pick a film stock and one of six frame formats, from 3:2 full frame to 65:24 panorama. Both are locked for all twelve frames. No changing your mind halfway.</p>
+    </li>
+    <li class="step">
+      <div class="shot"><img src="img/screen-camera.jpg" alt="Twelve's camera with a frame counter reading 07 of 12" width="536" height="1156" loading="lazy"></div>
+      <p class="step-n">02</p>
+      <h3>Shoot it</h3>
+      <p>A viewfinder, an exposure dial, a flash and a counter. Use the flash indoors. Hard falloff against a dark room is most of what makes a photo look like 1998.</p>
+    </li>
+    <li class="step">
+      <div class="shot"><img src="img/screen-tank.jpg" alt="Twelve's darkroom with one roll in the camera, one in the tank and three on the shelf" width="536" height="1156" loading="lazy"></div>
+      <p class="step-n">03</p>
+      <h3>Wait</h3>
+      <p>The finished roll goes in the tank for three days. A countdown tells you when it's ready. Meanwhile you load the next one.</p>
+    </li>
+    <li class="step">
+      <div class="shot"><img src="img/screen-prints.jpg" alt="A developed roll in Twelve shown as a grid of prints" width="536" height="1156" loading="lazy"></div>
+      <p class="step-n">04</p>
+      <h3>Open your prints</h3>
+      <p>Twelve photos you haven't seen since you took them. Keep them on the shelf, save them to your library or share them.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- STOCKS -->
+<section class="stocks" id="stocks">
+  <div class="section-head">
+    <p class="edge">FILM STOCKS</p>
+    <h2>Twelve stocks, built from the physics of an emulsion.</h2>
+    <p class="section-lede">Each look is modelled on how real film responds to light: the curve, the color, the grain. These are not filters laid on top of a phone photo. The first three are free. The other nine come with Premium.</p>
+  </div>
+  <ul class="boxes">
+    <li class="box">
+      <div class="box-face" style="--a:#ffc640;--b:#d9770a;--ink:#1b1205;--iso:#1b1205">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">Gold 200</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">200</span>
+      </div>
+      <p>Sunlit, golden, forgiving. The smell of a family holiday.</p>
+      <span class="tag">Free</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#f4e6d2;--b:#c9a58d;--ink:#1b1205;--iso:#7a3d57">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">Portra 400</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>Low contrast, creamy skin, enormous latitude. The safe bet.</p>
+      <span class="tag">Free</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#e9e6df;--b:#96928a;--ink:#151515;--iso:#151515">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">Tri-X 400</span>
+        <span class="box-type">B&amp;W negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>The photojournalist's emulsion. Hard blacks, honest grain.</p>
+      <span class="tag">Free</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#e6cfc6;--b:#a9767f;--ink:#1b1205;--iso:#4a2238">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">Portra 800</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">800</span>
+      </div>
+      <p>Low light, warm shoulders, grain you can feel. Night people.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#e24a32;--b:#8f1c14;--ink:#fbeee0;--iso:#ffd24a">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">Ektar 100</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">100</span>
+      </div>
+      <p>The finest grain in colour negative. Vivid, glassy, precise.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#3567d6;--b:#152f80;--ink:#f3ebdd;--iso:#ffcf3a">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">UltraMax 400</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>Drugstore punch. Loud reds, busy grain, zero pretension.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#f3d560;--b:#cf9a1c;--ink:#1b1205;--iso:#b3261a">
+        <span class="box-kind">Kodak</span>
+        <span class="box-name">ColorPlus 200</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">200</span>
+      </div>
+      <p>An older recipe. Muted greens, dusty warmth, nineties air.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#35a56b;--b:#125537;--ink:#f3ebdd;--iso:#d9ff6a">
+        <span class="box-kind">Fujifilm</span>
+        <span class="box-name">Superia X-TRA 400</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>Cyan shadows, electric greens. Unmistakably Fuji.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#dcefe4;--b:#98c4b0;--ink:#14261f;--iso:#2f6b58">
+        <span class="box-kind">Fujifilm</span>
+        <span class="box-name">PRO 400H</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>Discontinued and mourned. Pastel, minty, weightless.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#6a2f9c;--b:#2a1045;--ink:#f3ebdd;--iso:#8dff7a">
+        <span class="box-kind">Fujifilm</span>
+        <span class="box-name">Velvia 50</span>
+        <span class="box-type">Slide</span>
+        <span class="box-iso">50</span>
+      </div>
+      <p>Slide film. Bottomless blacks, unreasonable colour. No mercy.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#232326;--b:#050506;--ink:#f3ebdd;--iso:#ff3b30">
+        <span class="box-kind">CineStill</span>
+        <span class="box-name">800T</span>
+        <span class="box-type">Color negative</span>
+        <span class="box-iso">800</span>
+      </div>
+      <p>Tungsten balanced motion picture stock. Neon, and that famous red halo.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+    <li class="box">
+      <div class="box-face" style="--a:#4a4a4d;--b:#1b1b1d;--ink:#f3ebdd;--iso:#f3ebdd">
+        <span class="box-kind">Ilford</span>
+        <span class="box-name">HP5 Plus 400</span>
+        <span class="box-type">B&amp;W negative</span>
+        <span class="box-iso">400</span>
+      </div>
+      <p>Softer, wider, kinder. Holds a highlight like nothing else.</p>
+      <span class="tag tag-amber">Premium</span>
+    </li>
+  </ul>
+</section>
+
+<!-- PRIVACY -->
+<section class="private" aria-labelledby="private-h">
+  <h2 id="private-h">No account. No cloud. No analytics.</h2>
+  <p>Your photos stay on your phone until you choose to export them. Twelve never asks you to sign in and doesn't track what you do.</p>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-head">
+    <p class="edge">PRICING</p>
+    <h2>Free to shoot. Premium for the full shelf.</h2>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <h3>Free</h3>
+      <p class="price"><b>0 kr</b></p>
+      <ul>
+        <li>Three film stocks: Gold 200, Portra 400 and Tri-X 400</li>
+        <li>One new roll every day</li>
+        <li>All six frame formats</li>
+        <li>No account needed</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">Download</a>
+    </article>
+    <article class="plan plan-premium">
+      <h3>Premium</h3>
+      <p class="price"><b>149 kr</b><span>per year</span></p>
+      <p class="price-alt">or 12 kr per week</p>
+      <ul>
+        <li>All twelve stocks, not three</li>
+        <li>Start as many rolls as you want, three open at a time</li>
+        <li>Pull any roll out of the tank early, as often as you like</li>
+      </ul>
+      <a class="btn btn-amber" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">Get Twelve</a>
+      <p class="fine">The three free stocks stay free whatever you decide. Prices shown for Sweden and vary by country. Premium is an auto-renewing subscription you manage in the App Store.</p>
+    </article>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <p class="final-n" aria-hidden="true">12</p>
+  <h2>Load your first roll.</h2>
+  <div class="cta-row">
+    <a class="btn btn-store" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">
+      <span class="btn-kicker">Download on the</span>
+      <span class="btn-main">App Store</span>
+    </a>
+    <span class="soon"><i aria-hidden="true"></i>Android version in review at Google Play</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <a class="brand" href="#top"><span class="appicon" aria-hidden="true"><b>12</b></span><span class="brand-name">Twelve</span></a>
+    <nav aria-label="Footer">
+      <a href="https://pontus-beepboop.github.io/twelve/privacy.html">Privacy</a>
+      <a href="https://apps.apple.com/se/app/twelve-exposures/id6813659844">App Store</a>
+    </nav>
+  </div>
+  <p class="foot-fine">© 2026 Pontus Magnusson. Film stock names are trademarks of their respective owners. Twelve is not affiliated with or endorsed by them.</p>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
