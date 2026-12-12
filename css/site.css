@@ -112,7 +112,7 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -.
   filter: blur(10px); pointer-events: none;
 }
 .hero-copy { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
-h1 { font-weight: 800; font-size: clamp(46px, 7.6vw, 104px); line-height: .95; letter-spacing: -.025em; }
+h1 { font-weight: 800; font-size: clamp(42px, 5.9vw, 84px); line-height: .95; letter-spacing: -.025em; }
 h1 em { font-style: normal; color: var(--amber); }
 .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #d9cdbc; max-width: 31em; }
 
@@ -211,6 +211,26 @@ section { scroll-margin-top: 24px; }
 .rules, .how, .stocks, .pricing, .private, .final { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
 .how, .stocks, .pricing { margin-bottom: clamp(88px, 12vw, 160px); }
 
+/* uses */
+.uses { max-width: var(--wrap); margin: 0 auto clamp(88px, 12vw, 160px); padding: 0 var(--gut); }
+.trip { margin: 0 0 clamp(40px, 5vw, 64px); background: #060403; border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.6vw, 34px); box-shadow: 0 40px 80px -40px #000; }
+.trip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(14px, 2vw, 24px); font: 400 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.trip-head b { display: block; font: 800 clamp(24px, 3vw, 36px)/1.05 var(--display); letter-spacing: -.01em; color: var(--paper); margin-bottom: 6px; }
+.trip-meta { color: var(--amber); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; }
+.trip-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.trip-grid li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.trip-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: contrast(1.06) saturate(1.12) sepia(.16) brightness(1.02); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.trip-grid li:hover img { transform: scale(1.03); }
+.trip-grid span { font: 400 11.5px/1.3 var(--mono); color: var(--muted); display: flex; gap: 8px; }
+.trip-grid b { color: var(--amber); font-weight: 500; }
+.trip-foot { margin-top: clamp(16px, 2.4vw, 28px); color: #d9cdbc; max-width: 40em; }
+.use-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.use-cards li { padding: 26px clamp(14px, 2vw, 28px) 4px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.use-cards li:first-child { border-left: 0; padding-left: 0; }
+.use-cards .edge { font-size: 11px; letter-spacing: .16em; }
+.use-cards h3 { font-weight: 700; font-size: 26px; line-height: 1.1; }
+.use-cards li > p:last-child { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+
 /* rules */
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: clamp(88px, 12vw, 160px); }
 .rule { padding: 6px clamp(18px, 3vw, 40px) 6px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
@@ -290,6 +310,10 @@ section { scroll-margin-top: 24px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
+  .use-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .use-cards li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .use-cards { border-top: 0; column-gap: 28px; }
+  .trip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
   .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shot { max-width: 250px; }
@@ -305,6 +329,9 @@ section { scroll-margin-top: 24px; }
   .private, .plans { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
+  .use-cards { grid-template-columns: minmax(0, 1fr); }
+  .trip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trip-grid span { font-size: 10px; flex-direction: column; gap: 2px; }
   body { font-size: 16px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .shot { max-width: 230px; }
