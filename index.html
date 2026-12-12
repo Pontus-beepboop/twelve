@@ -18,6 +18,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BricolageGrotesque-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -169,17 +170,17 @@
 <!-- RULES -->
 <section class="rules" aria-label="The three rules">
   <div class="rule">
-    <p class="rule-n">12</p>
+    <p class="rule-n" data-count="12">12</p>
     <h2>frames per roll</h2>
     <p>That's the roll. When every frame costs something, you stop firing off bursts and start looking.</p>
   </div>
   <div class="rule">
-    <p class="rule-n">0</p>
+    <p class="rule-n" data-count="0" data-from="12">0</p>
     <h2>previews</h2>
     <p>The shutter closes and the frame is gone. No checking, no redoing, no deleting the bad ones.</p>
   </div>
   <div class="rule">
-    <p class="rule-n">72</p>
+    <p class="rule-n" data-count="72">72</p>
     <h2>hours in the tank</h2>
     <p>Your roll develops for three days. By the time the prints arrive you've half forgotten what's on them.</p>
   </div>
@@ -191,7 +192,7 @@
     <p class="edge">HOW IT WORKS</p>
     <h2>One roll, start to finish.</h2>
   </div>
-  <ol class="steps">
+  <ol class="steps" tabindex="0" aria-label="Four steps, swipe sideways on small screens">
     <li class="step">
       <div class="shot"><img src="img/screen-load.jpg" alt="Twelve's roll loader showing a Gold 200 film box and frame formats" width="536" height="1156" loading="lazy"></div>
       <p class="step-n">01</p>
@@ -226,7 +227,7 @@
     <h2>Twelve stocks, built from the physics of an emulsion.</h2>
     <p class="section-lede">Each look is modelled on how real film responds to light: the curve, the color, the grain. These are not filters laid on top of a phone photo. The first three are free. The other nine come with Premium.</p>
   </div>
-  <ul class="boxes">
+  <ul class="boxes" tabindex="0" aria-label="The twelve film stocks, swipe sideways on small screens">
     <li class="box">
       <div class="box-face" style="--a:#ffc640;--b:#d9770a;--ink:#1b1205;--iso:#1b1205">
         <span class="box-kind">Kodak</span>
@@ -403,6 +404,8 @@
 </section>
 
 </main>
+
+<a class="dock" id="dock" href="https://apps.apple.com/se/app/twelve-exposures/id6813659844" aria-hidden="true" tabindex="-1"><span class="appicon" aria-hidden="true"><b>12</b></span><span class="dock-text"><b>Twelve</b>Free on the App Store</span><span class="dock-get">Get</span></a>
 
 <footer class="foot">
   <div class="foot-row">

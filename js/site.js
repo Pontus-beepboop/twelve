@@ -110,3 +110,106 @@
     shutter.focus();
   });
 })();
+
+/* motion: reveals, counters, header, dock, tilt */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* tag elements for reveal, staggered among siblings */
+  var groups = [
+    ['.section-head > *', ''], ['.trip', ''], ['.use-cards li', ''], ['.rule', ''],
+    ['.step', 'shot'], ['.box', 'box'], ['.private > *', ''], ['.plan', ''], ['.final h2, .final .cta-row', '']
+  ];
+  groups.forEach(function (g) {
+    all(g[0]).forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.setAttribute('data-reveal', g[1]);
+      el.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms');
+    });
+  });
+  all('.trip-grid li').forEach(function (li, i) { li.style.setProperty('--i', i); li.querySelector('img').style.setProperty('--i', i); li.querySelector('span').style.setProperty('--i', i); });
+
+  function count(el) {
+    var to = +el.getAttribute('data-count'), from = +(el.getAttribute('data-from') || 0), t0 = null, dur = 1100;
+    if (reduce) return;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = from;
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    all('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        var n = en.target.querySelector('[data-count]');
+        if (n) count(n);
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    all('[data-reveal]').forEach(function (el) { io.observe(el); });
+    /* safety: never leave anything hidden if the observer stalls */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        all('[data-reveal]:not(.in)').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+        });
+      }, 1200);
+    });
+  }
+
+  /* header: glass when scrolled, tucks away on the way down */
+  var top = document.querySelector('.top'), last = 0, big = document.querySelector('.final-n'), ticking = false;
+  function onScroll() {
+    var y = window.pageYOffset;
+    top.classList.toggle('scrolled', y > 12);
+    top.classList.toggle('away', y > 500 && y > last);
+    last = y;
+    if (big && !reduce) {
+      var r = big.parentNode.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) big.style.setProperty('--py', Math.round((r.top - window.innerHeight * .2) * .18) + 'px');
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* mobile dock: visible while no download button is on screen */
+  var dock = document.getElementById('dock');
+  if (dock && 'IntersectionObserver' in window) {
+    var seen = 0, started = false;
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen += en.isIntersecting ? 1 : (started ? -1 : 0); });
+      started = true;
+      if (seen < 0) seen = 0;
+      var on = seen === 0;
+      dock.classList.toggle('show', on);
+      dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+      dock.tabIndex = on ? 0 : -1;
+    });
+    all('.btn-store, .plan .btn').forEach(function (b) { dio.observe(b); });
+  }
+
+  /* the camera leans toward the pointer */
+  var phone = document.getElementById('demo'), cam = document.querySelector('.hero-cam');
+  if (phone && cam && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cam.addEventListener('pointermove', function (e) {
+      var r = phone.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      phone.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      phone.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+    });
+    cam.addEventListener('pointerleave', function () { phone.style.setProperty('--ry', '0deg'); phone.style.setProperty('--rx', '0deg'); });
+  }
+})();
