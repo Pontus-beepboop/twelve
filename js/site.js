@@ -67,6 +67,7 @@
     setTimeout(function () {
       if (shot < TOTAL) {
         scene.src = frames[shot];
+        scene.alt = 'Viewfinder, frame ' + (shot + 1) + ' of 12';
         hint.textContent = lines[shot];
         preload(shot + 1);
         busy = false;
@@ -88,6 +89,8 @@
     show('tank');
     timer = setInterval(tick, 1000);
     busy = false;
+    hint.textContent = 'Roll finished. It is in the tank for three days.';
+    document.getElementById('skip').focus();
   }
 
   document.getElementById('skip').addEventListener('click', function () {
@@ -96,6 +99,8 @@
       return '<li><img src="' + src + '" alt="Print ' + (n + 1) + ' of 12" width="640" height="800"></li>';
     }).join('');
     show('sheet');
+    hint.textContent = 'Your twelve prints are ready.';
+    document.getElementById('reload').focus();
     Array.prototype.forEach.call(sheet.children, function (li, n) {
       setTimeout(function () { li.classList.add('dev'); }, 350 + n * 170);
     });
@@ -105,6 +110,7 @@
     shot = 0;
     count.textContent = '00';
     scene.src = frames[0];
+    scene.alt = 'Viewfinder, frame 1 of 12';
     hint.textContent = lines[0];
     show('shoot');
     shutter.focus();
@@ -174,8 +180,7 @@
   function onScroll() {
     var y = window.pageYOffset;
     top.classList.toggle('scrolled', y > 12);
-    top.classList.toggle('away', y > 500 && y > last);
-    last = y;
+    if (Math.abs(y - last) > 7) { top.classList.toggle('away', !reduce && y > 500 && y > last); last = y; }
     if (big && !reduce) {
       var r = big.parentNode.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) big.style.setProperty('--py', Math.round((r.top - window.innerHeight * .2) * .18) + 'px');
@@ -188,18 +193,22 @@
   /* mobile dock: visible while no download button is on screen */
   var dock = document.getElementById('dock');
   if (dock && 'IntersectionObserver' in window) {
-    var seen = 0, started = false;
+    var vis = [];
     var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { seen += en.isIntersecting ? 1 : (started ? -1 : 0); });
-      started = true;
-      if (seen < 0) seen = 0;
-      var on = seen === 0;
+      entries.forEach(function (en) {
+        var k = vis.indexOf(en.target);
+        if (en.isIntersecting && k < 0) vis.push(en.target);
+        if (!en.isIntersecting && k >= 0) vis.splice(k, 1);
+      });
+      var on = vis.length === 0;
       dock.classList.toggle('show', on);
       dock.setAttribute('aria-hidden', on ? 'false' : 'true');
       dock.tabIndex = on ? 0 : -1;
     });
-    all('.btn-store, .plan .btn').forEach(function (b) { dio.observe(b); });
+    all('.btn-store, .plan .btn, .hero-cam, .foot').forEach(function (b) { dio.observe(b); });
   }
+
+  if (window.matchMedia('(max-width: 700px)').matches) all('.steps, .boxes').forEach(function (el) { el.tabIndex = 0; });
 
   /* the camera leans toward the pointer */
   var phone = document.getElementById('demo'), cam = document.querySelector('.hero-cam');
